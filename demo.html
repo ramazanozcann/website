@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SoftMax demo talebi - Yazılımımızı ücretsiz deneyin ve özelliklerini keşfedin.">
+    <title>Demo Talep - SoftMax</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+
+<body>
+    <!-- Promo Banner -->
+    <div class="promo-banner" id="promoBanner">
+        <div class="promo-banner-content">
+            <span class="promo-flash">🔥</span>
+            <span class="promo-text">%70'e Varan İndirim! Şubat 2026 Ödeme Fırsatı + E-İhracat & Sınırsız Pazaryeri
+                Hediye!</span>
+            <div class="countdown-timer">
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countDays">0</span>
+                    <span class="countdown-label">Gün</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countHours">0</span>
+                    <span class="countdown-label">Saat</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countMins">0</span>
+                    <span class="countdown-label">Dakika</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countSecs">0</span>
+                    <span class="countdown-label">Saniye</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <span class="navbar-logo-icon">S</span>
+                <span>SoftMax</span>
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html" class="navbar-link">Ana Sayfa</a></li>
+                <li><a href="pricing.html" class="navbar-link">Fiyatlandırma</a></li>
+                <li><a href="demo.html" class="navbar-link active">Demo Talep</a></li>
+                <li><a href="contact.html" class="navbar-link">İletişim</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <a href="admin/index.html" class="btn btn-secondary btn-sm">Admin Giriş</a>
+                <a href="pricing.html" class="btn btn-primary btn-sm">Başla</a>
+                <button class="navbar-toggle" id="navbarToggle" aria-label="Menüyü aç">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Demo Talep Edin</h1>
+            <p class="page-subtitle">Yazılımımızı 14 gün boyunca ücretsiz deneyin</p>
+        </div>
+    </section>
+
+    <!-- Demo Form Section -->
+    <section class="section form-section">
+        <div class="container">
+            <div class="form-wrapper">
+                <div class="form-content">
+                    <div class="form-header">
+                        <h2>Bilgilerinizi Doldurun</h2>
+                        <p>Ekibimiz en kısa sürede sizinle iletişime geçecek</p>
+                    </div>
+
+                    <form id="demoForm" class="demo-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="firstName">Ad *</label>
+                                <input type="text" class="form-input" id="firstName" name="firstName" required
+                                    placeholder="Adınız">
+                                <span class="form-error" id="firstNameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">Soyad *</label>
+                                <input type="text" class="form-input" id="lastName" name="lastName" required
+                                    placeholder="Soyadınız">
+                                <span class="form-error" id="lastNameError"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">E-posta *</label>
+                            <input type="email" class="form-input" id="email" name="email" required
+                                placeholder="ornek@sirket.com">
+                            <span class="form-error" id="emailError"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Telefon *</label>
+                                <input type="tel" class="form-input" id="phone" name="phone" required
+                                    placeholder="0532 123 45 67">
+                                <span class="form-error" id="phoneError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="company">Şirket</label>
+                                <input type="text" class="form-input" id="company" name="company"
+                                    placeholder="Şirket Adı">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="planSelect">İlgilendiğiniz Plan</label>
+                            <select class="form-input form-select" id="planSelect" name="plan">
+                                <option value="">Plan Seçin (Opsiyonel)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Mesajınız</label>
+                            <textarea class="form-input form-textarea" id="message" name="message"
+                                placeholder="Bize projeniz veya ihtiyaçlarınız hakkında bilgi verin..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="privacyAgreement" required>
+                                <span class="checkbox-custom"></span>
+                                <span><a href="#" onclick="openKvkkModal(); return false;" id="kvkkLink">KVKK Aydınlatma
+                                        Metni</a>'ni okudum ve kabul ediyorum. *</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-full" id="submitBtn">
+                            <span id="submitBtnText">Demo Talep Et</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="form-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-icon">🎯</div>
+                        <h3>Neden Demo?</h3>
+                        <ul class="sidebar-list">
+                            <li>Tüm özelliklere tam erişim</li>
+                            <li>14 gün ücretsiz deneme</li>
+                            <li>Kredi kartı gerekmez</li>
+                            <li>Kişiselleştirilmiş onboarding</li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <div class="sidebar-icon">⏱️</div>
+                        <h3>Hızlı Yanıt</h3>
+                        <p>Demo taleplerine genellikle 2 saat içinde dönüş yapıyoruz.</p>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <div class="sidebar-icon">🛡️</div>
+                        <h3>Güvenli</h3>
+                        <p>Bilgileriniz güvende. GDPR ve KVKK uyumlu altyapı.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KVKK Modal -->
+    <div class="kvkk-modal" id="kvkkModal">
+        <div class="kvkk-modal-overlay" onclick="closeKvkkModal()"></div>
+        <div class="kvkk-modal-content">
+            <div class="kvkk-modal-header">
+                <h2 id="kvkkModalTitle">KVKK Aydınlatma Metni</h2>
+                <button class="kvkk-modal-close" onclick="closeKvkkModal()">×</button>
+            </div>
+            <div class="kvkk-modal-body" id="kvkkModalBody">
+                <!-- Will be loaded from settings -->
+            </div>
+            <div class="kvkk-modal-footer">
+                <button class="btn btn-primary" onclick="closeKvkkModal()">Anladım</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message (Hidden by default) -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2>Talebiniz Alındı!</h2>
+            <p>Ekibimiz en kısa sürede sizinle iletişime geçecek.</p>
+            <a href="index.html" class="btn btn-primary">Ana Sayfaya Dön</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 SoftMax. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/demo.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="SoftMax - İşletmeniz için güçlü yazılım çözümleri. Modern, güvenli ve ölçeklenebilir yazılımlarla işinizi büyütün.">
+    <meta name="keywords" content="yazılım, SaaS, bulut, iş çözümleri, otomasyon">
+    <title>SoftMax - Modern Yazılım Çözümleri</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/faq.css">
+</head>
+
+<body>
+    <!-- Promo Banner -->
+    <div class="promo-banner" id="promoBanner">
+        <div class="promo-banner-content">
+            <span class="promo-flash">🔥</span>
+            <span class="promo-text">%70'e Varan İndirim! Şubat 2026 Ödeme Fırsatı + E-İhracat & Sınırsız Pazaryeri
+                Hediye!</span>
+            <div class="countdown-timer">
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countDays">0</span>
+                    <span class="countdown-label">Gün</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countHours">0</span>
+                    <span class="countdown-label">Saat</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countMins">0</span>
+                    <span class="countdown-label">Dakika</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countSecs">0</span>
+                    <span class="countdown-label">Saniye</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <span class="navbar-logo-icon">S</span>
+                <span>SoftMax</span>
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html" class="navbar-link active">Ana Sayfa</a></li>
+                <li><a href="pricing.html" class="navbar-link">Fiyatlandırma</a></li>
+                <li><a href="#references" class="navbar-link">Referanslar</a></li>
+                <li><a href="demo.html" class="navbar-link">Demo Talep</a></li>
+                <li><a href="contact.html" class="navbar-link">İletişim</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <a href="admin/index.html" class="btn btn-secondary btn-sm">Admin Giriş</a>
+                <a href="pricing.html" class="btn btn-primary btn-sm">Başla</a>
+                <button class="navbar-toggle" id="navbarToggle" aria-label="Menüyü aç">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge" id="heroBadgeContainer">
+                    <span class="hero-badge-dot"></span>
+                    <span id="heroBadgeText">Yeni v2.0 Yayında</span>
+                </div>
+
+                <h1 class="hero-title" id="heroTitle">
+                    İşinizi <span class="text-gradient">Geleceğe</span> Taşıyın
+                </h1>
+
+                <p class="hero-description" id="heroDescription">
+                    Modern, güvenli ve ölçeklenebilir yazılım çözümlerimizle işletmenizi dijital dönüşüme hazırlayın.
+                    Yapay zeka destekli araçlarımızla verimliliğinizi artırın.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="pricing.html" class="btn btn-primary btn-lg" id="heroBtnPrimary">
+                        <span id="heroBtnPrimaryText">Hemen Başla</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a href="demo.html" class="btn btn-secondary btn-lg" id="heroBtnSecondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+                        </svg>
+                        <span id="heroBtnSecondaryText">Demo İzle</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">10K+</div>
+                        <div class="hero-stat-label">Aktif Kullanıcı</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">99.9%</div>
+                        <div class="hero-stat-label">Uptime Garantisi</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">24/7</div>
+                        <div class="hero-stat-label">Destek</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Visual - Right Side -->
+            <div class="hero-visual-container">
+                <img src="images/floating_woman.png" alt="Floating Woman with Laptop" class="hero-woman-image">
+
+                <div class="hero-floating-cards">
+                    <!-- Floating Small Cards -->
+                    <div class="hero-card hero-card-float hero-card-1">
+                        <div class="hero-card-icon">🚀</div>
+                        <span>Hızlı Deploy</span>
+                    </div>
+
+                    <div class="hero-card hero-card-float hero-card-2">
+                        <div class="hero-card-icon">🔒</div>
+                        <span>SSL Güvenlik</span>
+                    </div>
+
+                    <div class="hero-card hero-card-float hero-card-3">
+                        <div class="hero-card-icon">⚡</div>
+                        <span>AI Destekli</span>
+                    </div>
+
+                    <div class="hero-card hero-card-float hero-card-4">
+                        <div class="hero-card-icon">📊</div>
+                        <span>Analitik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Background -->
+        <div class="hero-visual">
+            <div class="hero-visual-orb hero-visual-orb-1"></div>
+            <div class="hero-visual-orb hero-visual-orb-2"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Neden Webmitech?</h2>
+                <p class="section-subtitle">
+                    İşletmenizin ihtiyaç duyduğu tüm araçlar tek bir platformda
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="card feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Yüksek Performans</h3>
+                    <p class="feature-description">
+                        Optimize edilmiş altyapımız sayesinde milisaniye düzeyinde yanıt süreleri
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Güvenlik Odaklı</h3>
+                    <p class="feature-description">
+                        End-to-end şifreleme ve GDPR uyumlu veri koruma politikaları
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">Kolay Entegrasyon</h3>
+                    <p class="feature-description">
+                        RESTful API ve webhook desteği ile mevcut sistemlerinize dakikalar içinde bağlayın
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Gelişmiş Analitik</h3>
+                    <p class="feature-description">
+                        Gerçek zamanlı raporlar ve özelleştirilebilir dashboard'lar
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI Destekli</h3>
+                    <p class="feature-description">
+                        Yapay zeka ile otomatik öneriler ve akıllı süreç otomasyonu
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">Global Erişim</h3>
+                    <p class="feature-description">
+                        Dünyanın her yerinden hızlı erişim için CDN ve edge computing
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- References Section -->
+    <section class="section" id="references">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Referanslarımız</h2>
+                <p class="section-subtitle">
+                    Bizi tercih eden değerli müşterilerimiz
+                </p>
+            </div>
+
+            <div class="references-grid" id="referencesGrid">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Preview Section -->
+    <section class="section" id="pricing-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Esnek Fiyatlandırma</h2>
+                <p class="section-subtitle">
+                    Her ölçekte işletme için uygun planlar
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="card pricing-card">
+                    <div class="pricing-name">Başlangıç</div>
+                    <div class="pricing-price">
+                        <span class="pricing-price-currency">₺</span>299
+                        <span class="pricing-price-period">/ay</span>
+                    </div>
+                    <p class="pricing-description">Küçük ekipler için ideal başlangıç paketi</p>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>5 Kullanıcı</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>10 GB Depolama</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Temel Analitik</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>E-posta Desteği</span>
+                        </li>
+                    </ul>
+                    <a href="pricing.html" class="btn btn-outline pricing-cta">Planı Seç</a>
+                </div>
+
+                <div class="card pricing-card card-featured">
+                    <div class="pricing-name">Profesyonel</div>
+                    <div class="pricing-price">
+                        <span class="pricing-price-currency">₺</span>799
+                        <span class="pricing-price-period">/ay</span>
+                    </div>
+                    <p class="pricing-description">Büyüyen işletmeler için güçlü özellikler</p>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>25 Kullanıcı</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>100 GB Depolama</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Gelişmiş Analitik</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Öncelikli Destek</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>API Erişimi</span>
+                        </li>
+                    </ul>
+                    <a href="pricing.html" class="btn btn-primary pricing-cta">Planı Seç</a>
+                </div>
+
+                <div class="card pricing-card">
+                    <div class="pricing-name">Kurumsal</div>
+                    <div class="pricing-price">
+                        <span class="pricing-price-currency">₺</span>1999
+                        <span class="pricing-price-period">/ay</span>
+                    </div>
+                    <p class="pricing-description">Büyük organizasyonlar için özel çözümler</p>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Sınırsız Kullanıcı</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>1 TB Depolama</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Özel Raporlama</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>7/24 Telefon Desteği</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Özel Entegrasyonlar</span>
+                        </li>
+                    </ul>
+                    <a href="pricing.html" class="btn btn-outline pricing-cta">İletişime Geç</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
+                <p class="section-subtitle">
+                    Binlerce işletme SoftMax ile büyüyor
+                </p>
+            </div>
+
+            <div class="testimonials-grid" id="testimonialsGrid">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+                <p class="section-subtitle">
+                    Aklınıza takılan soruların cevapları
+                </p>
+            </div>
+
+            <div class="faq-grid" id="faqList">
+                <!-- Will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2 class="cta-title">Dijital Dönüşüme Hazır Mısınız?</h2>
+                <p class="cta-description">
+                    14 gün ücretsiz deneme ile tüm özellikleri keşfedin.
+                    Kredi kartı gerekmez.
+                </p>
+                <div class="cta-actions">
+                    <a href="demo.html" class="btn btn-primary btn-lg">Ücretsiz Demo Talep Et</a>
+                    <a href="contact.html" class="btn btn-secondary btn-lg">Satış Ekibiyle Görüş</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="navbar-logo-icon">S</span>
+                        <span>SoftMax</span>
+                    </div>
+                    <p class="footer-description">
+                        Modern işletmeler için güçlü yazılım çözümleri.
+                        İşinizi geleceğe taşıyoruz.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" aria-label="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="footer-social-link" aria-label="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="footer-social-link" aria-label="GitHub">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Ürün</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features" class="footer-link">Özellikler</a></li>
+                        <li><a href="pricing.html" class="footer-link">Fiyatlandırma</a></li>
+                        <li><a href="demo.html" class="footer-link">Demo</a></li>
+                        <li><a href="#" class="footer-link">Güncellemeler</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Şirket</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Hakkımızda</a></li>
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                        <li><a href="#" class="footer-link">Kariyer</a></li>
+                        <li><a href="contact.html" class="footer-link">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Destek</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Yardım Merkezi</a></li>
+                        <li><a href="#" class="footer-link">Dokümantasyon</a></li>
+                        <li><a href="#" class="footer-link">API Referansı</a></li>
+                        <li><a href="#" class="footer-link">Durum</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 SoftMax. Tüm hakları saklıdır.</p>
+                <div class="footer-legal">
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Kullanım Şartları</a>
+                    <a href="#">Çerez Politikası</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>

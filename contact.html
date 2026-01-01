@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SoftMax ile iletişime geçin - Sorularınız için bize ulaşın.">
+    <title>İletişim - SoftMax</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+
+<body>
+    <!-- Promo Banner -->
+    <div class="promo-banner" id="promoBanner">
+        <div class="promo-banner-content">
+            <span class="promo-flash">🔥</span>
+            <span class="promo-text">%70'e Varan İndirim! Şubat 2026 Ödeme Fırsatı + E-İhracat & Sınırsız Pazaryeri
+                Hediye!</span>
+            <div class="countdown-timer">
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countDays">0</span>
+                    <span class="countdown-label">Gün</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countHours">0</span>
+                    <span class="countdown-label">Saat</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countMins">0</span>
+                    <span class="countdown-label">Dakika</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countSecs">0</span>
+                    <span class="countdown-label">Saniye</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <span class="navbar-logo-icon">S</span>
+                <span>SoftMax</span>
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html" class="navbar-link">Ana Sayfa</a></li>
+                <li><a href="pricing.html" class="navbar-link">Fiyatlandırma</a></li>
+                <li><a href="demo.html" class="navbar-link">Demo Talep</a></li>
+                <li><a href="contact.html" class="navbar-link active">İletişim</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <a href="admin/index.html" class="btn btn-secondary btn-sm">Admin Giriş</a>
+                <a href="pricing.html" class="btn btn-primary btn-sm">Başla</a>
+                <button class="navbar-toggle" id="navbarToggle" aria-label="Menüyü aç">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Bize Ulaşın</h1>
+            <p class="page-subtitle">Sorularınız için her zaman yanınızdayız</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section form-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-card-icon">📧</div>
+                        <div class="contact-card-content">
+                            <h3>E-posta</h3>
+                            <p><a href="mailto:info@softmax.com" id="contactEmailLink">info@softmax.com</a></p>
+                            <p><a href="mailto:destek@softmax.com" id="contactSupportEmailLink">destek@softmax.com</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-icon">📞</div>
+                        <div class="contact-card-content">
+                            <h3>Telefon</h3>
+                            <p><a href="tel:+902121234567" id="contactPhoneLink">+90 (212) 123 45 67</a></p>
+                            <p class="text-muted" id="contactWorkingHours">Pzt-Cum: 09:00 - 18:00</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-icon">📍</div>
+                        <div class="contact-card-content">
+                            <h3>Adres</h3>
+                            <p id="contactAddressText">Levent Mahallesi, İş Kuleleri<br>No: 123, Kat: 15<br>34330
+                                Beşiktaş/İstanbul</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-icon">💬</div>
+                        <div class="contact-card-content">
+                            <h3>Canlı Destek</h3>
+                            <p id="contactLiveSupportText">7/24 canlı destek hizmeti</p>
+                            <a href="#" class="btn btn-sm btn-outline mt-4">Sohbet Başlat</a>
+                        </div>
+                    </div>
+
+                    <div class="map-placeholder" id="mapPlaceholder">
+                        <span>📍 Harita Görünümü</span>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="form-content">
+                    <div class="form-header">
+                        <h2>Mesaj Gönderin</h2>
+                        <p>Formu doldurun, en kısa sürede dönüş yapalım</p>
+                    </div>
+
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="contactName">Ad Soyad *</label>
+                                <input type="text" class="form-input" id="contactName" required
+                                    placeholder="Adınız Soyadınız">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contactEmail">E-posta *</label>
+                                <input type="email" class="form-input" id="contactEmail" required
+                                    placeholder="ornek@email.com">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="contactSubject">Konu *</label>
+                            <select class="form-input form-select" id="contactSubject" required>
+                                <option value="">Konu Seçin</option>
+                                <option value="sales">Satış</option>
+                                <option value="support">Teknik Destek</option>
+                                <option value="billing">Faturalama</option>
+                                <option value="partnership">İş Ortaklığı</option>
+                                <option value="other">Diğer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="contactMessage">Mesajınız *</label>
+                            <textarea class="form-input form-textarea" id="contactMessage" required
+                                placeholder="Mesajınızı buraya yazın..." style="min-height: 150px;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-full">
+                            <span id="contactBtnText">Mesaj Gönder</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 SoftMax. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+    <script>
+        // Contact Form Handler
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const btn = this.querySelector('button[type="submit"]');
+            const btnText = document.getElementById('contactBtnText');
+            const originalText = btnText.textContent;
+
+            btn.disabled = true;
+            btnText.innerHTML = '<span class="spinner"></span> Gönderiliyor...';
+
+            // Add spinner styles if not exists
+            if (!document.getElementById('spinner-styles')) {
+                const style = document.createElement('style');
+                style.id = 'spinner-styles';
+                style.textContent = `
+                    .spinner {
+                        display: inline-block;
+                        width: 16px;
+                        height: 16px;
+                        border: 2px solid rgba(255,255,255,0.3);
+                        border-radius: 50%;
+                        border-top-color: white;
+                        animation: spin 1s ease-in-out infinite;
+                        margin-right: 8px;
+                    }
+                    @keyframes spin {
+                        to { transform: rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btnText.textContent = originalText;
+                this.reset();
+                SoftMax.showNotification('Mesajınız başarıyla gönderildi!', 'success');
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>

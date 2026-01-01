@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Giriş - Webmitech</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <span class="navbar-logo-icon">W</span>
+                    <span>Webmitech</span>
+                </div>
+                <h1>Yönetim Paneli</h1>
+                <p>Devam etmek için giriş yapın</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="username">Kullanıcı Adı</label>
+                    <div class="input-icon-wrapper">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <input type="text" class="form-input" id="username" placeholder="Kullanıcı adınız" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Şifre</label>
+                    <div class="input-icon-wrapper">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <input type="password" class="form-input" id="password" placeholder="Şifreniz" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkbox-custom"></span>
+                        <span>Beni hatırla</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-full" id="loginBtn">
+                    <span id="loginBtnText">Giriş Yap</span>
+                </button>
+
+                <div class="login-error" id="loginError"></div>
+            </form>
+
+            <div class="login-footer">
+                <p>Varsayılan: admin / admin123</p>
+                <a href="../index.html">← Siteye Dön</a>
+            </div>
+        </div>
+
+        <!-- Decoration -->
+        <div class="login-decoration">
+            <div class="decoration-orb decoration-orb-1"></div>
+            <div class="decoration-orb decoration-orb-2"></div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/admin/auth.js"></script>
+</body>
+
+</html>

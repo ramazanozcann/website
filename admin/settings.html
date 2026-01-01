@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Ayarları - SoftMax Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">
+                    <span class="navbar-logo-icon" id="sidebarLogoIcon">S</span>
+                    <span id="sidebarLogoText">SoftMax</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="plans.html" class="sidebar-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                    <span>Plan Yönetimi</span>
+                </a>
+                <a href="features.html" class="sidebar-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                    <span>Özellik Karşılaştırma</span>
+                </a>
+                <a href="testimonials.html" class="sidebar-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    <span>Müşteri Yorumları</span>
+                </a>
+                <a href="references.html" class="sidebar-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <path d="M21 15l-5-5L5 21" />
+                    </svg>
+                    <span>Referanslar</span>
+                </a>
+                <a href="demos.html" class="sidebar-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                    </svg>
+                    <span>Demo Talepleri</span>
+                </a>
+                <a href="faq.html" class="sidebar-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>SSS</span>
+                </a>
+                <a href="customers.html" class="sidebar-nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    <span>Müşteriler</span>
+                </a>
+                <a href="settings.html" class="sidebar-nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    <span>Site Ayarları</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar">A</div>
+                    <div class="sidebar-user-info">
+                        <h4>Admin</h4>
+                        <p>Yönetici</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="admin-header-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 12h18M3 6h18M3 18h18" />
+                        </svg>
+                    </button>
+                    <h1>Site Ayarları</h1>
+                </div>
+                <div class="admin-header-right">
+                    <button class="btn btn-outline btn-sm" onclick="logout()">Çıkış Yap</button>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- Homepage Settings -->
+                <div class="data-card" style="margin-bottom: var(--space-6);">
+                    <div class="data-card-header">
+                        <h2 class="data-card-title">🏠 Ana Sayfa Ayarları</h2>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <form id="homepageForm">
+                            <div class="form-group">
+                                <label class="form-label" for="heroBadge">Rozet Metni</label>
+                                <input type="text" class="form-input" id="heroBadge" placeholder="Yeni v2.0 Yayında">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="heroTitle">Başlık (HTML destekler)</label>
+                                <input type="text" class="form-input" id="heroTitle"
+                                    placeholder='İşinizi <span class="text-gradient">Geleceğe</span> Taşıyın'>
+                                <small style="color: var(--color-text-muted);">Örn: İşinizi &lt;span
+                                    class="text-gradient"&gt;Geleceğe&lt;/span&gt; Taşıyın</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="heroDescription">Açıklama</label>
+                                <textarea class="form-input form-textarea" id="heroDescription"
+                                    placeholder="Modern, güvenli ve ölçeklenebilir..."
+                                    style="min-height: 80px;"></textarea>
+                            </div>
+
+                            <h3 style="font-size: 16px; margin: 24px 0 16px; color: var(--color-text-secondary);">
+                                Butonlar
+                            </h3>
+
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="heroBtnPrimaryText">Birincil Buton Metni</label>
+                                    <input type="text" class="form-input" id="heroBtnPrimaryText"
+                                        placeholder="Hemen Başla">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="heroBtnPrimaryLink">Birincil Buton Linki</label>
+                                    <input type="text" class="form-input" id="heroBtnPrimaryLink"
+                                        placeholder="pricing.html">
+                                </div>
+                            </div>
+
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="heroBtnSecondaryText">İkincil Buton Metni</label>
+                                    <input type="text" class="form-input" id="heroBtnSecondaryText"
+                                        placeholder="Demo İzle">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="heroBtnSecondaryLink">İkincil Buton Linki</label>
+                                    <input type="text" class="form-input" id="heroBtnSecondaryLink"
+                                        placeholder="demo.html">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="margin-top: 16px;">Ana Sayfa Ayarlarını
+                                Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Logo Settings -->
+                <div class="data-card" style="margin-bottom: var(--space-6);">
+                    <div class="data-card-header">
+                        <h2 class="data-card-title">🎨 Logo Ayarları</h2>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <form id="logoForm">
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="logoIcon">Logo İkonu (Tek Harf)</label>
+                                    <input type="text" class="form-input" id="logoIcon" maxlength="2" placeholder="S">
+                                    <small style="color: var(--color-text-muted);">Navbar ve sidebar'da görünecek ikon
+                                        harfi</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="logoText">Site Adı</label>
+                                    <input type="text" class="form-input" id="logoText" placeholder="SoftMax">
+                                    <small style="color: var(--color-text-muted);">Navbar ve footer'da görünecek site
+                                        adı</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Logo Önizleme</label>
+                                <div class="logo-preview">
+                                    <span class="navbar-logo-icon" id="previewIcon">S</span>
+                                    <span id="previewText" style="font-size: 20px; font-weight: 700;">SoftMax</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Logo Ayarlarını Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Footer Settings -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h2 class="data-card-title">📝 Footer Ayarları</h2>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <form id="footerForm">
+                            <div class="form-group">
+                                <label class="form-label" for="footerDescription">Açıklama</label>
+                                <textarea class="form-input form-textarea" id="footerDescription"
+                                    placeholder="Modern işletmeler için güçlü yazılım çözümleri."
+                                    style="min-height: 80px;"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="footerCopyright">Telif Hakkı Metni</label>
+                                <input type="text" class="form-input" id="footerCopyright"
+                                    placeholder="© 2024 SoftMax. Tüm hakları saklıdır.">
+                            </div>
+
+                            <h3 style="font-size: 16px; margin: 24px 0 16px; color: var(--color-text-secondary);">Sosyal
+                                Medya Linkleri</h3>
+
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="socialTwitter">Twitter URL</label>
+                                    <input type="url" class="form-input" id="socialTwitter"
+                                        placeholder="https://twitter.com/...">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="socialLinkedin">LinkedIn URL</label>
+                                    <input type="url" class="form-input" id="socialLinkedin"
+                                        placeholder="https://linkedin.com/...">
+                                </div>
+                            </div>
+
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="socialGithub">GitHub URL</label>
+                                    <input type="url" class="form-input" id="socialGithub"
+                                        placeholder="https://github.com/...">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="socialInstagram">Instagram URL</label>
+                                    <input type="url" class="form-input" id="socialInstagram"
+                                        placeholder="https://instagram.com/...">
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 16px; margin: 24px 0 16px; color: var(--color-text-secondary);">
+                                İletişim Bilgileri</h3>
+
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="contactEmail">E-posta</label>
+                                    <input type="email" class="form-input" id="contactEmail"
+                                        placeholder="info@softmax.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="contactPhone">Telefon</label>
+                                    <input type="text" class="form-input" id="contactPhone"
+                                        placeholder="+90 (212) 123 45 67">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactAddress">Adres</label>
+                                <textarea class="form-input form-textarea" id="contactAddress"
+                                    placeholder="Levent Mahallesi, İş Kuleleri..." style="min-height: 80px;"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Footer Ayarlarını Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Settings -->
+                <div class="data-card" style="margin-top: var(--space-6);">
+                    <div class="data-card-header">
+                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                            <h2 class="data-card-title">💬 WhatsApp Ayarları</h2>
+                            <div class="form-check form-switch" style="display: flex; align-items: center; gap: 8px;">
+                                <input class="form-check-input" type="checkbox" id="whatsappEnabled"
+                                    style="width: 40px; height: 20px; cursor: pointer;">
+                                <label class="form-check-label" for="whatsappEnabled">Aktif</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <form id="whatsappForm">
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="whatsappPhone">Telefon Numarası</label>
+                                    <input type="text" class="form-input" id="whatsappPhone" placeholder="905551234567">
+                                    <small style="color: var(--color-text-muted);">Ülke kodu ile birlikte (örn:
+                                        90...)</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="whatsappMessage">Varsayılan Mesaj</label>
+                                    <input type="text" class="form-input" id="whatsappMessage"
+                                        placeholder="Merhaba, bilgi almak istiyorum.">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" id="saveWhatsappBtn">WhatsApp Ayarlarını
+                                Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Cookie Policy Settings -->
+                <div class="data-card" style="margin-top: var(--space-6);">
+                    <div class="data-card-header">
+                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                            <h2 class="data-card-title">🍪 Çerez Politikası Ayarları</h2>
+                            <div class="form-check form-switch" style="display: flex; align-items: center; gap: 8px;">
+                                <input class="form-check-input" type="checkbox" id="cookieEnabled"
+                                    style="width: 40px; height: 20px; cursor: pointer;">
+                                <label class="form-check-label" for="cookieEnabled">Aktif</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <form id="cookieForm">
+                            <div class="form-group">
+                                <label class="form-label" for="cookieText">Bildirim Metni</label>
+                                <textarea class="form-input form-textarea" id="cookieText" style="min-height: 80px;"
+                                    placeholder="Bu internet sitesinde, kullanıcı deneyimini geliştirmek..."></textarea>
+                            </div>
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="cookiePolicyLink">Politika Linki</label>
+                                    <input type="text" class="form-input" id="cookiePolicyLink"
+                                        placeholder="privacy-policy.html">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="cookieButtonText">Buton Metni</label>
+                                    <input type="text" class="form-input" id="cookieButtonText" placeholder="Kabul Et">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" id="saveCookieBtn">Çerez Ayarlarını
+                                Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Promo Banner Settings -->
+                <div class="data-card" style="margin-top: var(--space-6);">
+                    <div class="data-card-header">
+                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                            <h2 class="data-card-title">🔥 İndirim Şeridi Ayarları</h2>
+                            <div class="form-check form-switch" style="display: flex; align-items: center; gap: 8px;">
+                                <input class="form-check-input" type="checkbox" id="promoEnabled"
+                                    style="width: 40px; height: 20px; cursor: pointer;">
+                                <label class="form-check-label" for="promoEnabled">Aktif</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <form id="promoForm">
+                            <div class="form-group">
+                                <label class="form-label" for="promoText">İndirim Metni</label>
+                                <input type="text" class="form-input" id="promoText"
+                                    placeholder="%70'e Varan İndirim! ...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="promoEndDate">Bitiş Tarihi</label>
+                                <input type="date" class="form-input" id="promoEndDate">
+                                <small style="color: var(--color-text-muted);">Sayaç bu tarihe kadar geri sayım
+                                    yapar</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" id="savePromoBtn">İndirim Ayarlarını
+                                Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Contact Page Settings -->
+                <div class="data-card" style="margin-top: var(--space-6);">
+                    <div class="data-card-header">
+                        <h2 class="data-card-title">📞 İletişim Sayfası Ayarları</h2>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <form id="contactPageForm">
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="contactPageEmail">Ana E-posta</label>
+                                    <input type="email" class="form-input" id="contactPageEmail"
+                                        placeholder="info@softmax.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="contactSupportEmail">Destek E-postası</label>
+                                    <input type="email" class="form-input" id="contactSupportEmail"
+                                        placeholder="destek@softmax.com">
+                                </div>
+                            </div>
+
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="contactPagePhone">Telefon</label>
+                                    <input type="text" class="form-input" id="contactPagePhone"
+                                        placeholder="+90 (212) 123 45 67">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="contactWorkingHours">Çalışma Saatleri</label>
+                                    <input type="text" class="form-input" id="contactWorkingHours"
+                                        placeholder="Pzt-Cum: 09:00 - 18:00">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactPageAddress">Adres</label>
+                                <textarea class="form-input form-textarea" id="contactPageAddress"
+                                    placeholder="Levent Mahallesi, İş Kuleleri&#10;No: 123, Kat: 15&#10;34330 Beşiktaş/İstanbul"
+                                    style="min-height: 80px;"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactLiveSupport">Canlı Destek Açıklaması</label>
+                                <input type="text" class="form-input" id="contactLiveSupport"
+                                    placeholder="7/24 canlı destek hizmeti">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactMapEmbed">Google Maps Embed Kodu (isteğe
+                                    bağlı)</label>
+                                <textarea class="form-input form-textarea" id="contactMapEmbed"
+                                    placeholder='<iframe src="https://www.google.com/maps/embed?..." width="100%" height="200" style="border:0;border-radius:12px;" loading="lazy"></iframe>'
+                                    style="min-height: 60px;"></textarea>
+                                <small style="color: var(--color-text-muted);">Google Maps'ten embed kodunu kopyalayıp
+                                    yapıştırın</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">İletişim Ayarlarını Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SEO Settings -->
+                <div class="data-card" style="margin-top: var(--space-6);">
+                    <div class="data-card-header">
+                        <h2 class="data-card-title">🔍 SEO Ayarları</h2>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <div
+                            style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); padding: 16px; border-radius: 12px; margin-bottom: 24px;">
+                            <p style="color: var(--color-info); font-size: 14px; margin: 0;">
+                                💡 <strong>İpucu:</strong> SEO ayarları sitenizin Google'da üst sıralarda çıkmasına
+                                yardımcı olur. Tüm alanları doğru ve açıklayıcı şekilde doldurun.
+                            </p>
+                        </div>
+
+                        <form id="seoForm">
+                            <h3 style="font-size: 16px; margin: 0 0 16px; color: var(--color-text-secondary);">📄 Temel
+                                Meta Etiketleri</h3>
+
+                            <div class="form-group">
+                                <label class="form-label" for="seoSiteTitle">Site Başlığı (Title Tag)</label>
+                                <input type="text" class="form-input" id="seoSiteTitle"
+                                    placeholder="SoftMax - Modern İşletmeler İçin Yazılım Çözümleri" maxlength="60">
+                                <small style="color: var(--color-text-muted);">60 karakterden kısa tutun. Google'da
+                                    görünen başlık.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="seoMetaDescription">Meta Açıklama (Description)</label>
+                                <textarea class="form-input form-textarea" id="seoMetaDescription"
+                                    placeholder="İşletmenizi geleceğe taşıyacak güçlü yazılım çözümleri. CRM, proje yönetimi, analitik ve daha fazlası. Hemen ücretsiz demo talep edin!"
+                                    maxlength="160" style="min-height: 80px;"></textarea>
+                                <small style="color: var(--color-text-muted);">160 karakterden kısa tutun. Google arama
+                                    sonuçlarında görünen açıklama.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="seoKeywords">Anahtar Kelimeler</label>
+                                <input type="text" class="form-input" id="seoKeywords"
+                                    placeholder="yazılım çözümleri, crm, işletme yazılımı, proje yönetimi, bulut yazılım">
+                                <small style="color: var(--color-text-muted);">Virgülle ayırarak yazın. Sitenizi
+                                    tanımlayan kelimeler.</small>
+                            </div>
+
+                            <h3 style="font-size: 16px; margin: 24px 0 16px; color: var(--color-text-secondary);">🌐
+                                Open Graph (Sosyal Medya Paylaşımları)</h3>
+
+                            <div class="form-group">
+                                <label class="form-label" for="ogTitle">OG Başlık</label>
+                                <input type="text" class="form-input" id="ogTitle"
+                                    placeholder="SoftMax - İşletmenizi Geleceğe Taşıyın">
+                                <small style="color: var(--color-text-muted);">Sosyal medyada paylaşıldığında görünen
+                                    başlık.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="ogDescription">OG Açıklama</label>
+                                <textarea class="form-input form-textarea" id="ogDescription"
+                                    placeholder="Modern işletmeler için güçlü yazılım çözümleri. Hemen keşfedin!"
+                                    style="min-height: 60px;"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="ogImage">OG Görsel URL</label>
+                                <input type="url" class="form-input" id="ogImage"
+                                    placeholder="https://example.com/og-image.jpg">
+                                <small style="color: var(--color-text-muted);">1200x630 piksel önerilen. Sosyal medyada
+                                    paylaşıldığında görünen görsel.</small>
+                            </div>
+
+                            <h3 style="font-size: 16px; margin: 24px 0 16px; color: var(--color-text-secondary);">⚙️
+                                Gelişmiş Ayarlar</h3>
+
+                            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="seoCanonicalUrl">Canonical URL</label>
+                                    <input type="url" class="form-input" id="seoCanonicalUrl"
+                                        placeholder="https://www.siteniz.com">
+                                    <small style="color: var(--color-text-muted);">Ana site adresi</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="seoLanguage">Site Dili</label>
+                                    <select class="form-input form-select" id="seoLanguage">
+                                        <option value="tr">Türkçe (tr)</option>
+                                        <option value="en">English (en)</option>
+                                        <option value="de">Deutsch (de)</option>
+                                        <option value="fr">Français (fr)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="robotsMeta">Robots Meta Tag</label>
+                                <select class="form-input form-select" id="robotsMeta">
+                                    <option value="index, follow">index, follow (Google'a izin ver - Önerilen)</option>
+                                    <option value="noindex, follow">noindex, follow (Dizine ekleme, linkleri takip et)
+                                    </option>
+                                    <option value="index, nofollow">index, nofollow (Dizine ekle, linkleri takip etme)
+                                    </option>
+                                    <option value="noindex, nofollow">noindex, nofollow (Google'a hiçbir şey yapma)
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="googleVerification">Google Site Doğrulama Kodu</label>
+                                <input type="text" class="form-input" id="googleVerification"
+                                    placeholder="Google Search Console doğrulama kodu">
+                                <small style="color: var(--color-text-muted);">Google Search Console'dan aldığınız
+                                    doğrulama meta etiketi içeriği.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="googleAnalytics">Google Analytics ID</label>
+                                <input type="text" class="form-input" id="googleAnalytics"
+                                    placeholder="G-XXXXXXXXXX veya UA-XXXXXXXX-X">
+                                <small style="color: var(--color-text-muted);">Google Analytics izleme kimliği.</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">SEO Ayarlarını Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- KVKK Settings -->
+                <div class="data-card" style="margin-top: var(--space-6);">
+                    <div class="data-card-header">
+                        <h2 class="data-card-title">📜 KVKK Aydınlatma Metni</h2>
+                    </div>
+                    <div style="padding: var(--space-6);">
+                        <div
+                            style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); padding: 16px; border-radius: 12px; margin-bottom: 24px;">
+                            <p style="color: var(--color-info); font-size: 14px; margin: 0;">
+                                💡 <strong>Bilgi:</strong> Bu metin, demo talep formundaki "KVKK Aydınlatma Metni"
+                                linkine tıklandığında görüntülenir. HTML formatında yazabilirsiniz.
+                            </p>
+                        </div>
+
+                        <form id="kvkkForm">
+                            <div class="form-group">
+                                <label class="form-label" for="kvkkText">KVKK Metni (HTML destekler)</label>
+                                <textarea class="form-input form-textarea" id="kvkkText" placeholder="<h3>Veri Sorumlusu</h3>
+<p>Şirket adı olarak kişisel verilerinizin güvenliği...</p>
+
+<h3>Kişisel Verilerin İşlenme Amacı</h3>
+<p>Kişisel verileriniz...</p>" style="min-height: 300px; font-family: monospace; font-size: 13px;"></textarea>
+                            </div>
+
+                            <div style="display: flex; gap: 12px; align-items: center;">
+                                <button type="submit" class="btn btn-primary">KVKK Metnini Kaydet</button>
+                                <button type="button" class="btn btn-secondary"
+                                    onclick="resetKvkkToDefault()">Varsayılana Sıfırla</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/admin/auth.js"></script>
+    <script src="../js/admin/settings.js"></script>
+</body>
+
+</html>

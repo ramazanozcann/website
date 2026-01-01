@@ -1,0 +1,244 @@
+# VPS Deployment Rehberi
+
+Bu rehber, projenizi boş bir Ubuntu 20.04/22.04 sunucusuna (VPS) sıfırdan nasıl kuracağınızı adım adım anlatır.
+
+## 📋 Ön Hazırlıklar
+
+1. **Bir VPS Sunucusu**: DigitalOcean, Hetzner, Linode veya AWS gibi bir sağlayıcıdan en az 1GB RAM'li bir sunucu (Ubuntu önerilir).
+2. **Domain Adı**: Projeniz için bir alan adı (örn: `siteniz.com`).
+3. **SSH Erişimi**: Sunucunuza terminal üzerinden erişim.
+
+---
+
+## 🚀 Adım 1: Sunucu Kurulumu
+
+Terminalinizi açın ve sunucunuza bağlanın:
+```bash
+ssh root@sunucu_ip_adresiniz
+```
+
+Sunucuyu güncelleyin ve gerekli paketleri kurun:
+```bash
+# Paket listesini güncelle
+sudo apt update && sudo apt upgrade -y
+
+# Gerekli araçları yükle (Curl, Git, Zip)
+sudo apt install curl git zip unzip -y
+```
+
+### Node.js Kurulumu
+```bash
+# Node.js 18.x sürümünü ekle
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+
+# Node.js yükle
+sudo apt install -y nodejs
+
+# Sürümü kontrol et
+node -v
+```
+
+### Veritabanı Kurulumu (MySQL)
+```bash
+# MySQL Sunucusunu yükle
+sudo apt install mysql-server -y
+
+# Güvenlik ayarlarını yap (Sırayla: Y, [Şifre Belirle], Y, Y, Y, Y)
+sudo mysql_secure_installation
+```
+
+Veritabanı ve Kullanıcı Oluşturma:
+```bash
+# MySQL'e giriş yap
+sudo mysql
+
+# Aşağıdaki SQL komutlarını çalıştır (Şifreyi kendinize göre değiştirin!)
+CREATE DATABASE softmax_db;
+CREATE USER 'yazilimci'@'localhost' IDENTIFIED BY 'GucluBirSifre123!';
+GRANT ALL PRIVILEGES ON softmax_db.* TO 'yazilimci'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+```
+
+---
+
+## 📦 Adım 2: Projeyi Sunucuya Yükleme
+
+Projeyi sunucuya yüklemek için iki yöntem vardır:
+
+### Yöntem A: Git ile (Önerilen)
+Projenizi GitHub/GitLab'a yüklediyseniz:
+```bash
+# Projeyi home dizinine klonla
+cd /var/www
+sudo git clone https://github.com/kullaniciadi/proje-adi.git softmax
+cd softmax
+```
+
+### Yöntem B: Dosyaları Elle Yükleme (SCP veya FileZilla)
+Eğer Git kullanmıyorsanız, dosyalarınızı bilgisayarınızdan sunucuya kopyalayabilirsiniz.
+
+**Terminal ile (Bilgisayarınızdan):**
+```bash
+# Proje dizininde olduğunuzdan emin olun
+scp -r * root@sunucu_ip_adresiniz:/var/www/softmax
+```
+
+**FileZilla ile:**
+1. FileZilla ile sunucuya bağlanın (SFTP).
+2. `/var/www/softmax` klasörüne gidin (yoksa oluşturun).
+3. Dosyaları sürükleyip bırakın.
+
+---
+
+## ⚙️ Adım 3: Proje Yapılandırması
+
+Sunucu içinde proje klasörüne gidin:
+```bash
+cd /var/www/softmax
+```
+
+### Bağımlılıkları Yükle
+```bash
+sudo npm install --production
+```
+
+### Ayar Dosyasını Oluştur - .env
+```bash
+# Örnek dosyadan kopyala
+sudo cp .env.example .env
+
+# Dosyayı düzenle
+sudo nano .env
+```
+Açılan editörde ayarları sunucuya göre güncelleyin:
+- `DB_USER`: `yazilimci` (az önce oluşturduğunuz)
+- `DB_PASSWORD`: `GucluBirSifre123!`
+- `DB_NAME`: `softmax_db`
+- `JWT_SECRET`: Rastgele uzun bir şifre yazın
+
+*(Kaydetmek için: CTRL+X, sonra Y, sonra Enter)*
+
+### Veritabanını Başlat
+```bash
+sudo npm run init-db
+```
+*(Hata alırsanız .env dosyasındaki şifreleri kontrol edin)*
+
+---
+
+## 🔄 Adım 4: Uygulamayı Başlatma (PM2)
+
+Uygulamanın sürekli çalışması için PM2 kullanacağız.
+
+```bash
+# PM2 yükle
+sudo npm install -g pm2
+
+# Uygulamayı başlat
+sudo pm2 start server/server.js --name "softmax"
+
+# Başlangıçta otomatik çalışmasını sağla
+sudo pm2 startup
+sudo pm2 save
+```
+
+---
+
+## 🌐 Adım 5: Alan Adı ve Nginx Kurulumu
+
+Uygulamayı 80 portundan (http://siteniz.com) yayınlamak için Nginx kuracağız.
+
+```bash
+# Nginx yükle
+sudo apt install nginx -y
+```
+
+Nginx ayar dosyası oluşturun:
+```bash
+sudo nano /etc/nginx/sites-available/softmax
+```
+
+Aşağıdaki içeriği yapıştırın (`siteniz.com` yerine kendi alan adınızı yazın):
+```nginx
+server {
+    listen 80;
+    server_name siteniz.com www.siteniz.com;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
+
+Ayarı etkinleştirin:
+```bash
+# Sembolik link oluştur
+sudo ln -s /etc/nginx/sites-available/softmax /etc/nginx/sites-enabled/
+
+# Varsayılan ayarı sil (varsa)
+sudo rm /etc/nginx/sites-enabled/default
+
+# Nginx'i test et
+sudo nginx -t
+
+# Nginx'i yeniden başlat
+sudo systemctl restart nginx
+```
+
+---
+
+## 🔒 Adım 6: SSL Sertifikası (HTTPS)
+
+Ücretsiz SSL sertifikası (Let's Encrypt) kurulumu:
+
+```bash
+# Certbot yükle
+sudo apt install certbot python3-certbot-nginx -y
+
+# Sertifikayı al ve kur
+sudo certbot --nginx -d siteniz.com -d www.siteniz.com
+```
+
+Kurulum sırasında e-posta isteyebilir, girin. "Redirect HTTP to HTTPS" sorusuna "2" (Redirect) diyerek güvenli bağlantıyı zorunlu kılın.
+
+---
+
+## ✅ Tebrikler!
+
+Projeniz artık canlıda! 
+Tarayıcınızdan `https://siteniz.com` adresine giderek kontrol edebilirsiniz.
+
+**Yönetim Paneli:** `https://siteniz.com/admin/index.html`
+**Kullanıcı Adı:** `admin` (veya veritabanında belirlediğiniz)
+**Şifre:** `admin123` (hemen değiştirin!)
+
+---
+
+## ❓ Sıkça Sorulan Sorular
+
+### Sunucuda Başka Bir API Varsa Etkiler mi?
+Hayır, etkilemez. Ancak dikkat etmeniz gereken iki nokta vardır:
+
+1.  **Port Çakışması:** 
+    Eğer mevcut API'niz de **3000** portunu kullanıyorsa, bu uygulamanın portunu değiştirmelisiniz.
+    - `.env` dosyasını açın: `sudo nano .env`
+    - `PORT=3000` satırını `PORT=3001` (veya boş bir port) olarak değiştirin.
+    - Nginx ayar dosyasında da `proxy_pass http://localhost:3000;` kısmını yeni portunuzla (örn: 3001) güncelleyin.
+
+2.  **Nginx Ayarları:**
+    Mevcut sitenizin Nginx ayarını **ezmeyin**. 
+    - Yeni bir dosya oluşturun: `/etc/nginx/sites-available/softmax`
+    - Farklı bir domain veya subdomain kullanın (örn: `yeni-api.siteniz.com`).
+    - Dosyayı oluşturup linkledikten sonra Nginx'i yeniden başlatın.
+
+**Port Kontrolü:**
+Hangi portların dolu olduğunu görmek için:
+```bash
+sudo lsof -i -P -n | grep LISTEN
+```

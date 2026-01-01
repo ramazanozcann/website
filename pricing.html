@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="SoftMax fiyatlandırma planları - İşletmenize uygun planı seçin ve hemen başlayın.">
+    <title>Fiyatlandırma - SoftMax</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pricing.css">
+</head>
+
+<body>
+    <!-- Promo Banner -->
+    <div class="promo-banner" id="promoBanner">
+        <div class="promo-banner-content">
+            <span class="promo-flash">🔥</span>
+            <span class="promo-text">%70'e Varan İndirim! Şubat 2026 Ödeme Fırsatı + E-İhracat & Sınırsız Pazaryeri
+                Hediye!</span>
+            <div class="countdown-timer">
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countDays">0</span>
+                    <span class="countdown-label">Gün</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countHours">0</span>
+                    <span class="countdown-label">Saat</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countMins">0</span>
+                    <span class="countdown-label">Dakika</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <span class="countdown-value" id="countSecs">0</span>
+                    <span class="countdown-label">Saniye</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <span class="navbar-logo-icon">S</span>
+                <span>SoftMax</span>
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html" class="navbar-link">Ana Sayfa</a></li>
+                <li><a href="pricing.html" class="navbar-link active">Fiyatlandırma</a></li>
+                <li><a href="demo.html" class="navbar-link">Demo Talep</a></li>
+                <li><a href="contact.html" class="navbar-link">İletişim</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <a href="admin/index.html" class="btn btn-secondary btn-sm">Admin Giriş</a>
+                <a href="pricing.html" class="btn btn-primary btn-sm">Başla</a>
+                <button class="navbar-toggle" id="navbarToggle" aria-label="Menüyü aç">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Fiyatlandırma</h1>
+            <p class="page-subtitle">İşletmenizin ihtiyacına uygun planı seçin</p>
+
+            <!-- Billing Toggle -->
+            <div class="billing-toggle">
+                <span class="billing-option" data-period="monthly">Aylık</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="billingToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="billing-option" data-period="yearly">
+                    Yıllık
+                    <span class="billing-badge">2 Ay Bedava</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section pricing-section">
+        <div class="container">
+            <div class="pricing-grid" id="pricingGrid">
+                <!-- Plans will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Comparison -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Özellik Karşılaştırma</h2>
+                <p class="section-subtitle">Tüm planların detaylı özellik listesi</p>
+            </div>
+
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table" id="comparisonTable">
+                    <thead id="comparisonHeader">
+                        <!-- Will be populated by JS -->
+                    </thead>
+                    <tbody id="comparisonBody">
+                        <!-- Will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item card">
+                    <h3 class="faq-question">Ödeme yöntemleriniz nelerdir?</h3>
+                    <p class="faq-answer">Kredi kartı, banka havalesi ve PayPal ile ödeme yapabilirsiniz. Kurumsal
+                        planlar için fatura ile ödeme seçeneği de mevcuttur.</p>
+                </div>
+
+                <div class="faq-item card">
+                    <h3 class="faq-question">Planımı değiştirebilir miyim?</h3>
+                    <p class="faq-answer">Evet, istediğiniz zaman planınızı yükseltebilir veya düşürebilirsiniz.
+                        Değişiklikler bir sonraki fatura döneminde geçerli olur.</p>
+                </div>
+
+                <div class="faq-item card">
+                    <h3 class="faq-question">İptal politikanız nedir?</h3>
+                    <p class="faq-answer">İstediğiniz zaman aboneliğinizi iptal edebilirsiniz. İptal sonrası mevcut
+                        dönemin sonuna kadar hizmeti kullanmaya devam edersiniz.</p>
+                </div>
+
+                <div class="faq-item card">
+                    <h3 class="faq-question">Ücretsiz deneme süresi var mı?</h3>
+                    <p class="faq-answer">Evet, tüm planlarımızda 14 günlük ücretsiz deneme süresi bulunmaktadır. Kredi
+                        kartı bilgisi gerekmez.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2 class="cta-title">Hala Kararsız Mısınız?</h2>
+                <p class="cta-description">
+                    Ekibimizle görüşün, size en uygun planı birlikte belirleyelim.
+                </p>
+                <div class="cta-actions">
+                    <a href="demo.html" class="btn btn-primary btn-lg">Ücretsiz Demo</a>
+                    <a href="contact.html" class="btn btn-secondary btn-lg">Bize Ulaşın</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="navbar-logo-icon">S</span>
+                        <span>SoftMax</span>
+                    </div>
+                    <p class="footer-description">
+                        Modern işletmeler için güçlü yazılım çözümleri.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Ürün</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#features" class="footer-link">Özellikler</a></li>
+                        <li><a href="pricing.html" class="footer-link">Fiyatlandırma</a></li>
+                        <li><a href="demo.html" class="footer-link">Demo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Şirket</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Hakkımızda</a></li>
+                        <li><a href="contact.html" class="footer-link">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Destek</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Yardım Merkezi</a></li>
+                        <li><a href="#" class="footer-link">Dokümantasyon</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 SoftMax. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-overlay" onclick="closePaymentModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePaymentModal()">×</button>
+            <h2 class="modal-title">Ödeme</h2>
+            <div class="modal-body">
+                <div class="selected-plan-info" id="selectedPlanInfo"></div>
+
+                <form id="paymentForm" class="payment-form">
+                    <div class="form-group">
+                        <label class="form-label">Kart Numarası</label>
+                        <input type="text" class="form-input" id="cardNumber" placeholder="1234 5678 9012 3456"
+                            maxlength="19" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Son Kullanma</label>
+                            <input type="text" class="form-input" id="cardExpiry" placeholder="AA/YY" maxlength="5"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-input" id="cardCvv" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Kart Üzerindeki İsim</label>
+                        <input type="text" class="form-input" id="cardName" placeholder="AD SOYAD" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">E-posta</label>
+                        <input type="email" class="form-input" id="paymentEmail" placeholder="ornek@email.com" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-full">
+                        <span id="payButtonText">Ödemeyi Tamamla</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/pricing.js"></script>
+</body>
+
+</html>
